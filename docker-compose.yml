@@ -1,0 +1,26 @@
+services:
+  api:
+    build: .
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes:
+      - ./models:/app/models   # trained models from `python -m src.train`
+    ports:
+      - "8000:8000"
+
+  web:
+    build: ./web
+    environment:
+      API_URL: http://api:8000
+      MONGODB_URI: mongodb://mongo:27017
+    depends_on: [api, mongo]
+    ports:
+      - "3000:3000"
+
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

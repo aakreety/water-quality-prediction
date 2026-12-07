@@ -1,0 +1,33 @@
+:root {
+  --accent: #1f6feb;
+  --line: #dfe5ee;
+  color: #1b2430;
+  background: #f4f7fb;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 20px; }
+h1 { margin: 0 0 4px; font-size: 26px; }
+.muted { color: #6a7686; }
+.small { font-size: 13px; }
+.center { text-align: center; }
+
+.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 16px 0; }
+form { display: flex; gap: 8px; }
+form input { flex: 1; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+button { font: inherit; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.chip { background: #eef3fb; color: #1b4fa8; border-color: #d6e2f5; padding: 6px 10px; font-size: 13px; }
+
+.toggle { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-top: 4px; }
+.sensors { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 12px; }
+.sensors label { display: flex; flex-direction: column; font-size: 12px; color: #4a5565; gap: 4px; }
+.sensors input { padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.sensors p { grid-column: 1 / -1; margin: 0; }
+
+.answer .q { font-weight: 600; margin-top: 0; }
+.prediction { background: #eaf6ee; color: #17663a; padding: 8px 10px; border-radius: 8px; font-size: 14px; }
+.error { color: #b42318; }
