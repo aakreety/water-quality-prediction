@@ -6,3 +6,7 @@ joblib
 matplotlib
 faiss-cpu
 anthropic
+langgraph
+fastapi
+uvicorn
+httpx
