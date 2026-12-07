@@ -8,3 +8,7 @@ models/
 results/*.png
 .env
 .ipynb_checkpoints/
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
