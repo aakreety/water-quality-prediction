@@ -1,5 +1,11 @@
 # Water Quality Prediction with ML and LLM Insights
 
+[![tests](https://github.com/aakreety/water-quality-prediction/actions/workflows/tests.yml/badge.svg)](https://github.com/aakreety/water-quality-prediction/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/python-3.11-blue)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-Random%20Forest-orange)
+![FAISS](https://img.shields.io/badge/retrieval-FAISS-informational)
+![Claude](https://img.shields.io/badge/LLM-Claude%20API-8A2BE2)
+
 Predicts the daily **median pH** of river water from 11 sensor measurements (conductivity,
 pH range, dissolved oxygen and temperature) using row-wise **Random Forest** models. A **RAG
 assistant** (FAISS retrieval + Claude API) explains the predictions and answers water quality
@@ -17,15 +23,7 @@ original train/test split.
 
 **Mean feature importance across the 37 trained models:**
 
-| Feature | Importance |
-|---|---|
-| DO (Max) | **0.687** |
-| Conductivity (Max) | 0.043 |
-| pH (Max) | 0.043 |
-| Conductivity (Mean) | 0.043 |
-| pH (Min) | 0.039 |
-| Temp (Max) | 0.034 |
-| *others* | < 0.035 each |
+![Feature importance](docs/feature_importance.png)
 
 Daily maximum dissolved oxygen dominates. Photosynthesis raises both dissolved oxygen and pH
 during the day, so a high afternoon DO peak goes together with a higher pH.
