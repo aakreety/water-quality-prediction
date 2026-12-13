@@ -10,4 +10,4 @@ The dataset has 37 rows per sample. A separate Random Forest regressor (100 tree
 Across the row models, the maximum daily dissolved oxygen is by far the most important feature for predicting median pH. This is consistent with photosynthesis raising both dissolved oxygen and pH during the day.
 
 ## Limitations
-The models are trained on one dataset and may not generalize to other rivers or sensors. They predict median pH from measurements of the same day, so they are useful for filling gaps or checking sensors, not for forecasting future days.
+The models are trained on one dataset and may not generalize to other water systems or stations. They predict median pH from measurements of the same day, so they are useful for filling gaps or checking sensors, not for forecasting future days.

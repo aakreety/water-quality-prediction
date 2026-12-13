@@ -43,7 +43,7 @@ export default function Home() {
     <main>
       <header>
         <h1>Water Quality Assistant</h1>
-        <p className="muted">Predict river pH from sensor readings and ask questions, with answers grounded in cited sources.</p>
+        <p className="muted">Predict water pH from water-quality measurements and ask questions, with answers grounded in cited sources.</p>
       </header>
 
       <section className="card">
