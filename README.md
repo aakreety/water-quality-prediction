@@ -20,17 +20,29 @@ together during the day.
 ## How it works
 Next.js UI → `/ask` (FastAPI) → LangGraph agent → **predict** (if sensor values are sent) → **retrieve** (FAISS) → **answer** (Claude, with sources) → saved to MongoDB
 
+## Data
+[Water Quality Prediction](https://archive.ics.uci.edu/dataset/733/water+quality+prediction-1)
+from the UCI Machine Learning Repository (CC BY 4.0): daily USGS readings from 37 river monitoring
+stations in Georgia, 11 features per station, 423 training days and 282 test days.
+
+You don't need to download it yourself: `python -m src.train` (and the Docker container on its first
+start) fetches `water_dataset.mat` into `data/` when it is missing. To fetch it on its own, run
+`python -m src.download_data`. If your network blocks the download, save `water_dataset.mat` from
+the link above into `data/`.
+
+> Zhao, L. (2019). Water Quality Prediction [Dataset]. UCI Machine Learning Repository.
+
 ## Run with Docker
 ```bash
-python -m src.train --data data/water_dataset.mat   # creates models/
-docker compose up --build                           # http://localhost:3000
+docker compose up --build    # http://localhost:3000 (API docs: http://localhost:8000/docs)
 ```
+The first start downloads the dataset and trains the 37 models (about a minute). Later starts reuse them.
 
 ## Run locally
 ```bash
 pip install -r requirements.txt
-python -m src.train --data data/water_dataset.mat   # dataset not included
-uvicorn src.api:app --reload                        # http://localhost:8000/docs
+python -m src.train            # downloads the dataset if needed, trains, writes models/
+uvicorn src.api:app --reload   # http://localhost:8000/docs
 ```
 
 ```bash
@@ -44,6 +56,6 @@ history in MongoDB; without it, history is kept in memory.
 Set `ANTHROPIC_API_KEY` to get answers from Claude. Without it, the API returns the retrieved passages.
 
 ## Tests
-`pytest -q` runs the model tests, the RAG retrieval evaluation and the API tests.
+`pytest -q` runs the model tests, the dataset download tests, the RAG retrieval evaluation and the API tests.
 
 **Stack:** Python, scikit-learn, FAISS, LangGraph, Claude API, FastAPI, Next.js, TypeScript, MongoDB, Docker, pytest

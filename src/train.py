@@ -11,6 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from .data import FEATURE_SHORT_NAMES, build_row_datasets, load_water_mat
+from .download_data import download
 from .model import mean_feature_importance, save, train_row_models
 
 
@@ -23,6 +24,10 @@ def main():
     out = Path(args.out)
     out.mkdir(exist_ok=True)
     Path("models").mkdir(exist_ok=True)
+
+    if not Path(args.data).exists():
+        print(f"{args.data} not found, downloading it from the UCI repository")
+        download(args.data)
 
     X_tr, X_te, Y_tr, Y_te, _ = load_water_mat(args.data)
     rows = build_row_datasets(X_tr, X_te, Y_tr, Y_te)

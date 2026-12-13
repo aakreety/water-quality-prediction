@@ -4,7 +4,8 @@ services:
     environment:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     volumes:
-      - ./models:/app/models   # trained models from `python -m src.train`
+      - ./models:/app/models   # trained on first start if empty, then reused
+      - ./data:/app/data       # water_dataset.mat, downloaded on first start if missing
     ports:
       - "8000:8000"
 

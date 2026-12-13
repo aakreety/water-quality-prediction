@@ -4,5 +4,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY src ./src
 COPY knowledge ./knowledge
+COPY start.sh .
+RUN chmod +x start.sh
 EXPOSE 8000
-CMD ["uvicorn", "src.api:app", "--host", "0.0.0.0", "--port", "8000"]
+# Downloads the dataset and trains the models on first start, then serves the API
+CMD ["./start.sh"]
